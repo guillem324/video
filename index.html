@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barcelona 1909 — El Tramvia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=IM+Fell+English:ital@0;1&family=Libre+Baskerville:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+
+
+    :root {
+      --crema:        #f2e8d5;
+      --crema-fosca:  #e0ceaf;
+      --tinta:        #1a1209;
+      --sepia:        #5c3d1e;
+      --sepia-clar:   #8b6340;
+      --or:           #b8860b;
+      --ombra:        rgba(28, 18, 5, 0.25);
+
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-cos:     'Libre Baskerville', 'Times New Roman', serif;
+      --font-accent:  'IM Fell English', Georgia, serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--crema);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+      color: var(--tinta);
+      font-family: var(--font-cos);
+      font-size: 1rem;
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+
+    /* ── Capçalera ── */
+    .site-header {
+      text-align: center;
+      padding: 4rem 2rem 3rem;
+      border-bottom: 3px double var(--sepia);
+      background: linear-gradient(to bottom, #d9c9a8 0%, var(--crema) 100%);
+    }
+
+    .header-ornament {
+      font-size: 1.5rem;
+      color: var(--or);
+      letter-spacing: 0.5em;
+      margin-bottom: 0.5rem;
+    }
+
+    .header-sub {
+      font-family: var(--font-accent);
+      font-style: italic;
+      color: var(--sepia-clar);
+      font-size: 0.85rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+
+    .header-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 9vw, 6.5rem);
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--tinta);
+      margin-bottom: 1.2rem;
+    }
+
+    .header-title em {
+      font-style: italic;
+      color: var(--sepia);
+    }
+
+    .header-tagline {
+      font-family: var(--font-accent);
+      font-style: italic;
+      color: var(--sepia-clar);
+      font-size: 1rem;
+      max-width: 46ch;
+      margin: 0 auto 2rem;
+    }
+
+    .header-rule {
+      width: 120px;
+      height: 1px;
+      background: var(--or);
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .header-rule::before {
+      content: '';
+      position: absolute;
+      top: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 70px;
+      height: 1px;
+      background: var(--sepia-clar);
+    }
+
+    /* ── Contenidor ── */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 3rem 2rem 4rem;
+    }
+
+    /* ── Separador ── */
+    .divider {
+      text-align: center;
+      color: var(--or);
+      font-size: 1.1rem;
+      letter-spacing: 0.3em;
+      margin: 3.5rem 0;
+      opacity: 0.7;
+    }
+
+    /* ── Seccions ── */
+    .section { margin-bottom: 1rem; }
+
+    .section-label {
+      font-family: var(--font-accent);
+      font-style: italic;
+      font-size: 0.78rem;
+      letter-spacing: 0.4em;
+      color: var(--sepia-clar);
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 700;
+      color: var(--sepia);
+      border-bottom: 1px solid var(--crema-fosca);
+      padding-bottom: 0.6rem;
+      margin-bottom: 2rem;
+    }
+
+    /* ── Marc del vídeo ── */
+    .video-frame {
+      position: relative;
+      background: var(--tinta);
+      padding: 12px;
+      box-shadow:
+        0 0 0 1px var(--sepia),
+        6px 6px 0 0 var(--sepia),
+        0 20px 60px var(--ombra);
+      margin-bottom: 1.2rem;
+    }
+
+    .video-corner {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-color: var(--or);
+      border-style: solid;
+      z-index: 2;
+    }
+    .video-corner--tl { top: -2px;    left: -2px;  border-width: 2px 0 0 2px; }
+    .video-corner--tr { top: -2px;    right: -2px; border-width: 2px 2px 0 0; }
+    .video-corner--bl { bottom: -2px; left: -2px;  border-width: 0 0 2px 2px; }
+    .video-corner--br { bottom: -2px; right: -2px; border-width: 0 2px 2px 0; }
+
+    .video-player {
+      width: 100%;
+      display: block;
+      filter: sepia(30%) contrast(1.05) brightness(0.95);
+      transition: filter 0.5s ease;
+    }
+
+    .video-player:hover {
+      filter: sepia(0%) contrast(1) brightness(1);
+    }
+
+    .video-caption {
+      font-family: var(--font-accent);
+      font-style: italic;
+      font-size: 0.88rem;
+      color: var(--sepia-clar);
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    /* ── Targetes ── */
+    .card {
+      border: 1px solid var(--crema-fosca);
+      border-left: 4px solid var(--or);
+      padding: 1.6rem 2rem;
+      margin-bottom: 1.8rem;
+      background: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, transparent 60%);
+      box-shadow: 3px 3px 0 var(--crema-fosca);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 3px 7px 0 var(--crema-fosca);
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--sepia);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .card-title::before {
+      content: '§';
+      color: var(--or);
+      font-style: italic;
+    }
+
+    .card-body p {
+      color: var(--tinta);
+      font-size: 0.95rem;
+      line-height: 1.85;
+    }
+
+    .card-body p.placeholder {
+      font-style: italic;
+      opacity: 0.45;
+    }
+
+    /* ── Peu de pàgina ── */
+    .site-footer {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      border-top: 3px double var(--sepia);
+      background: linear-gradient(to top, #d9c9a8 0%, var(--crema) 100%);
+      font-family: var(--font-accent);
+      font-style: italic;
+      color: var(--sepia-clar);
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      line-height: 2;
+    }
+
+    .footer-note {
+      font-size: 0.75rem;
+      opacity: 0.6;
+      margin-top: 0.3rem;
+    }
+
+    /* ── Animació d'entrada ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .site-header       { animation: fadeUp 0.6s ease both; }
+    .section--video    { animation: fadeUp 0.6s ease 0.15s both; }
+    .section--desc     { animation: fadeUp 0.6s ease 0.30s both; }
+    .card:nth-child(1) { animation: fadeUp 0.6s ease 0.35s both; }
+    .card:nth-child(2) { animation: fadeUp 0.6s ease 0.45s both; }
+    .card:nth-child(3) { animation: fadeUp 0.6s ease 0.55s both; }
+    .card:nth-child(4) { animation: fadeUp 0.6s ease 0.65s both; }
+    .card:nth-child(5) { animation: fadeUp 0.6s ease 0.75s both; }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      .container  { padding: 2rem 1.2rem; }
+      .card       { padding: 1.2rem 1.2rem; }
+      .header-title { font-size: 2.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-ornament">✦</div>
+    <p class="header-sub">Producció Audiovisual · 1909</p>
+    <h1 class="header-title">Barcelona<br/><em>i el Tramvia</em></h1>
+    <p class="header-tagline">Un viatge en imatges per la Barcelona de principis del segle XX</p>
+    <div class="header-rule"></div>
+  </header>
+
+  <main class="container">
+
+    
+    <section class="section section--video">
+      <div class="section-label">Nº I</div>
+      <h2 class="section-title">El Documental</h2>
+
+      <div class="video-frame">
+        <div class="video-corner video-corner--tl"></div>
+        <div class="video-corner video-corner--tr"></div>
+        <div class="video-corner video-corner--bl"></div>
+        <div class="video-corner video-corner--br"></div>
+
+        
+        <video class="video-player" controls poster="poster.jpg">
+          <source src="untitled.mp4" type="video/mp4" />
+          El teu navegador no admet l'etiqueta de vídeo.
+        </video>
+      </div>
+
+      <p class="video-caption">
+        Imatges editades ambientades a la Barcelona de 1909,<br/>
+        època daurada dels tramvies de vapor i elèctrics.
+      </p>
+    </section>
+
+    <div class="divider"><span>⸻ ✦ ⸻</span></div>
+
+    
+    <section class="section section--desc">
+      <div class="section-label">Nº II</div>
+      <h2 class="section-title">Edició</h2>
+
+     
+      <article class="card">
+        <h3 class="card-title">Transicions Utilitzades</h3>
+        <div class="card-body">
+          
+          <p class="placeholder">
+            HE utilitzat diferents transicions per fer els talls de camara entre els diferents espais de Barcelona , també he utilitzat la inserció de text per descriure els espais per on passa el tranvia
+          </p>
+        </div>
+      </article>
+
+      
+      <article class="card">
+        <h3 class="card-title">Correcció de Color i Filtres</h3>
+        <div class="card-body">
+          
+          <p class="placeholder">
+          He posat uns filtres amb una eina perque es vegin millor els colors, encara que no sé si realment es nota molt la diferencia, també he posat una mica de vinyeta per donar un aire més antic al vídeo, i he ajustat el contrast i la saturació per donar un aire més fosc i antic al vídeo.
+          </p>
+        </div>
+      </article>
+
+      
+      <article class="card">
+        <h3 class="card-title">Efectes de Moviment</h3>
+        <div class="card-body">
+        
+          <p class="placeholder">
+            he utilitzat diferents efectes de moviment per donar més dinamisme al vídeo, com ara zooms suaus en les imatges estàtiques, panejaments lents per seguir el recorregut del tramvia, i alguns keyframes per crear moviments subtils que simulen la vibració del vehicle.
+          </p>
+        </div>
+      </article>
+
+     
+      <article class="card">
+        <h3 class="card-title">Banda Sonora i Àudio</h3>
+        <div class="card-body">
+          
+          <p class="placeholder">
+         LA musica que he utilitzat es una peça instrumental de l'època, que he ajustat per encaixar amb el ritme del vídeo, i també he afegit alguns efectes de so com el xiulet del tramvia, el soroll de les rodes sobre les vies, i els sons ambientals de la ciutat per crear una atmosfera més immersiva.
+          </p>
+        </div>
+      </article>
+
+      
+      <article class="card">
+        <h3 class="card-title">Recursos i Fonts</h3>
+        <div class="card-body">
+         
+          <p class="placeholder">
+      Les fonts que he utilitzat son del propi editor de vídeo
+          </p>
+        </div>
+      </article>
+
+    </section>
+
+  </main>
+
+
+  <footer class="site-footer">
+    <div class="header-ornament">✦</div>
+    <p>Barcelona · MCMIX · </p>
+  </footer>
+
+</body>
+</html>
